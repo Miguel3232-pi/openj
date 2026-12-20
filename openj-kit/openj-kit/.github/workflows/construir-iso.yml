@@ -1,0 +1,44 @@
+name: Construir ISO do OpenJ
+
+on:
+  workflow_dispatch:
+
+jobs:
+  construir:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Liberar espaço em disco
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h / /mnt
+
+      - name: Instalar ferramentas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso squashfs-tools python3-yaml dpkg-dev curl
+
+      - name: Montar o pacote openj-desktop
+        run: bash build/build-deb.sh
+
+      - name: Baixar a base (Kubuntu 26.04)
+        run: |
+          sudo mkdir -p /mnt/openj
+          sudo chown "$USER" /mnt/openj
+          bash build/fetch-base.sh /mnt/openj/base.iso
+
+      - name: Montar a ISO do OpenJ
+        run: |
+          sudo -E env WORK=/mnt/openj/work bash build/remaster-iso.sh \
+            /mnt/openj/base.iso /mnt/openj/openj-1.0-amd64.iso openj-desktop_1.0.0_all.deb
+
+      - name: Guardar a ISO
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenJ-ISO
+          path: /mnt/openj/openj-1.0-amd64.iso
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error

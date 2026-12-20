@@ -1,0 +1,2 @@
+Esta pasta existe só pela aparência. O OpenJ é baseado em Linux e guarda
+o sistema em /usr, /etc e /lib, não aqui.

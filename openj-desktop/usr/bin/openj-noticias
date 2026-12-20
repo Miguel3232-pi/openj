@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Abre o Google Notícias numa janela de aplicativo.
+URL="https://news.google.com/home?hl=pt-BR&gl=BR&ceid=BR:pt-419"
+for nav in google-chrome-stable chromium chromium-browser; do
+    if command -v "$nav" >/dev/null 2>&1; then
+        exec "$nav" --app="$URL"
+    fi
+done
+exec xdg-open "$URL"

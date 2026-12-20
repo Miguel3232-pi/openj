@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Tela azul (teste)
+Comment=Mostra a tela azul do OpenJ por 15 segundos
+Exec=/usr/bin/openj-bsod --seconds 15
+Icon=dialog-error
+Categories=Utility;

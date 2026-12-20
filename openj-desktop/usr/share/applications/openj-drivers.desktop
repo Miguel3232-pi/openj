@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Drivers
+Comment=Procurar e instalar drivers
+Exec=/usr/bin/openj-drivers
+Icon=preferences-desktop-peripherals
+Categories=Settings;System;

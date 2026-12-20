@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Procura e instala drivers (placa de vídeo, Wi-Fi etc.) pelo ubuntu-drivers.
+exec konsole -e bash -c '
+echo "OpenJ: procurando drivers..."
+ubuntu-drivers devices
+echo
+read -p "Instalar os drivers recomendados? [s/N] " r
+if [[ "$r" == [sS]* ]]; then pkexec ubuntu-drivers install; fi
+echo
+read -p "Pressione Enter para fechar"
+'

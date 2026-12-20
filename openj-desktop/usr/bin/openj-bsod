@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Tela azul do OpenJ. Uso: openj-bsod [--seconds N]   (Esc fecha)."""
+import os
+import sys
+
+IMAGEM = "/usr/share/openj/bluescreen.png"
+
+
+def main():
+    segundos = 0
+    if "--seconds" in sys.argv:
+        try:
+            segundos = int(sys.argv[sys.argv.index("--seconds") + 1])
+        except (IndexError, ValueError):
+            pass
+    try:
+        from PyQt6.QtCore import Qt, QTimer
+        from PyQt6.QtGui import QPixmap
+        from PyQt6.QtWidgets import QApplication, QLabel, QWidget
+    except ImportError:
+        print("Falta o PyQt6. Instale com: sudo apt install python3-pyqt6")
+        return 1
+
+    app = QApplication(sys.argv)
+
+    class Tela(QWidget):
+        def __init__(self):
+            super().__init__()
+            self.setWindowFlags(Qt.WindowType.FramelessWindowHint | Qt.WindowType.WindowStaysOnTopHint)
+            self.setStyleSheet("background-color: #0b57d0;")
+            self.setCursor(Qt.CursorShape.BlankCursor)
+            self.rotulo = QLabel(self)
+            self.rotulo.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            self.imagem = QPixmap(IMAGEM) if os.path.exists(IMAGEM) else QPixmap()
+            if self.imagem.isNull():
+                self.rotulo.setStyleSheet("color: white; font-size: 28px;")
+                self.rotulo.setText(
+                    "<div style='font-size:140px'>:(</div>"
+                    "<p>O OpenJ encontrou um problema e precisa reiniciar.</p>"
+                    "<p>Pressione Esc para fechar.</p>")
+
+        def resizeEvent(self, evento):
+            self.rotulo.setGeometry(self.rect())
+            if not self.imagem.isNull():
+                self.rotulo.setPixmap(self.imagem.scaled(
+                    self.size(), Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation))
+
+        def keyPressEvent(self, evento):
+            if evento.key() == Qt.Key.Key_Escape:
+                self.close()
+
+    tela = Tela()
+    tela.showFullScreen()
+    if segundos > 0:
+        QTimer.singleShot(segundos * 1000, tela.close)
+    return app.exec()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

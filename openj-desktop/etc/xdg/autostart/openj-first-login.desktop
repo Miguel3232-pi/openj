@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=OpenJ - primeiro login
+Exec=/usr/bin/openj-first-login
+OnlyShowIn=KDE;
+X-KDE-autostart-after=panel
+NoDisplay=true

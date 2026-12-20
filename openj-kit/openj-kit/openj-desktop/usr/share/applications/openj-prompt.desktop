@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Prompt de Comando
+Comment=Terminal do OpenJ
+Exec=konsole
+Icon=utilities-terminal
+Categories=System;TerminalEmulator;

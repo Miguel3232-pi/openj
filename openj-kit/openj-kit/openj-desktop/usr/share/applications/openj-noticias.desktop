@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Notícias
+Comment=Notícias do dia (Google Notícias)
+Exec=/usr/bin/openj-noticias
+Icon=applications-internet
+Categories=Network;News;

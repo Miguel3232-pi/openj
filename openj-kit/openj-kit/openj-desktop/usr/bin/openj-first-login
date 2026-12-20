@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Aplica o visual do OpenJ no primeiro login de cada usuário.
+set -u
+ESTADO="${XDG_CONFIG_HOME:-$HOME/.config}/openj"
+MARCA="$ESTADO/first-login-done"
+mkdir -p "$ESTADO"
+[ -f "$MARCA" ] && exit 0
+
+# espera o plasmashell subir
+for _ in $(seq 1 40); do
+    busctl --user status org.kde.plasmashell >/dev/null 2>&1 && break
+    sleep 1
+done
+sleep 2
+
+busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell \
+    evaluateScript s "$(cat /usr/share/openj/layout.js)" >"$ESTADO/layout.log" 2>&1
+
+command -v plasma-apply-colorscheme >/dev/null 2>&1 && plasma-apply-colorscheme BreezeLight >/dev/null 2>&1
+
+AREA="$(xdg-user-dir DESKTOP 2>/dev/null || true)"
+[ -z "$AREA" ] && AREA="$HOME/Desktop"
+mkdir -p "$AREA"
+for f in openj-computador openj-lixeira; do
+    if [ -f "/usr/share/openj/desktop/$f.desktop" ]; then
+        cp "/usr/share/openj/desktop/$f.desktop" "$AREA/"
+        chmod +x "$AREA/$f.desktop"
+    fi
+done
+
+touch "$MARCA"

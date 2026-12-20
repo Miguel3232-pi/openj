@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Este computador
+Exec=dolphin computer:/
+Icon=computer

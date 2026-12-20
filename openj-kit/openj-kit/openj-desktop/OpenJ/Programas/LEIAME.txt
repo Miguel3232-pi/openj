@@ -1,0 +1,1 @@
+Pasta para você guardar programas portáteis e instaladores (.exe, .AppImage).

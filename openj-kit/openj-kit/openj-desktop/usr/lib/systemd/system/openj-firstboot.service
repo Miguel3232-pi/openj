@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenJ - configuração inicial (Chrome e Wine)
+After=network-online.target
+Wants=network-online.target
+ConditionPathExists=!/var/lib/openj/firstboot-done
+
+[Service]
+Type=simple
+ExecStart=/usr/lib/openj/firstboot.sh
+TimeoutStartSec=3600
+
+[Install]
+WantedBy=multi-user.target

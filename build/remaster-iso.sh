@@ -77,7 +77,7 @@ cat "$WORK/boot-args.txt"
 
 echo ">> Gerando a ISO final"
 rm -f "$ISO_OUT"
-eval "xorriso -as mkisofs -r -J -joliet-long $(cat "$WORK/boot-args.txt" | tr '\n' ' ') -o '$ISO_OUT' '$WORK/iso'"
+eval "xorriso -as mkisofs -r -iso-level 3 -J -joliet-long
 
 echo ">> Conferindo o boot da ISO gerada"
 xorriso -indev "$ISO_OUT" -report_el_torito plain 2>/dev/null | head -20
